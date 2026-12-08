@@ -313,7 +313,7 @@ def video_table(rows, top, rank_col="#"):
             ("Views/hour", "Total views ÷ upload se ab tak ke ghante (average growth speed)"),
             ("Engagement %", "(Likes + comments) ÷ views"),
             ("Subscribers", "Channel ke subscribers"),
-            ("Views ÷ Subs", "Views subscribers se kitne guna. Zyada = channel ke bahar spread ho rahi hai")]
+            ("Category", "YouTube par video kis category mein upload hui")]
     head = "<tr>" + "".join(f'<th{" class=l" if h == "Video" else ""} title="{t}">{h}</th>'
                             for h, t in tips) + "</tr>"
     body = []
@@ -323,7 +323,7 @@ def video_table(rows, top, rank_col="#"):
                     + f'<td><button type="button" class="det" data-vid="{escape(v["id"])}">📄 Details</button></td>'
                     + td(dur(v["duration_s"]), v["duration_s"]) + td(num(v["views"]), v["views"])
                     + meter(v["vph"], peak) + td(v["engagement"], v["engagement"])
-                    + td(num(v["subs"]), v["subs"]) + td(num(v["views_per_sub"]), v["views_per_sub"])
+                    + td(escape(v.get("category") or "–"))
                     + "</tr>")
     return f'<div class="tbl"><table><thead>{head}</thead><tbody>{"".join(body)}</tbody></table></div>'
 
