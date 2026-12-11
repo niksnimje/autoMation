@@ -67,6 +67,7 @@ jobs:
           SHAYARI_THEMES: ${{ vars.SHAYARI_THEMES }}
           SHAYARI_LANGUAGE: ${{ vars.SHAYARI_LANGUAGE }}
           SHAYARI_LINES: ${{ vars.SHAYARI_LINES }}
+          SHAYARI_COUNT: ${{ vars.SHAYARI_COUNT }}
           SHAYARI_STYLE_NOTES: ${{ vars.SHAYARI_STYLE_NOTES }}
           SHAYARI_TOPIC: ${{ inputs.shayari_topic }}
           SHAYARI_FEEDBACK: ${{ inputs.shayari_feedback }}

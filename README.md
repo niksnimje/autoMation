@@ -11,7 +11,7 @@ The generated site has three modern navigation tabs:
 | Tab | What it shows |
 |---|---|
 | Analytics | Trending videos, growth, music, hashtags, Google searches, and categories |
-| Shayari | One original, four-line Hinglish Shayari per India calendar day |
+| Shayari | Several original Hinglish Shayari per day, plus a Generate button that learns your taste |
 | Personal Analytics | Public channel video performance and suggestions for titles, descriptions, tags, and improvements |
 
 TrendScope does not upload videos, access YouTube Studio, or request OAuth. Public
@@ -62,15 +62,20 @@ friendship, and mixed themes. Adjust these `.env` values to personalize it:
 SHAYARI_THEMES=romantic,motivational,dosti,mixed
 SHAYARI_LANGUAGE=Hinglish
 SHAYARI_LINES=4
+SHAYARI_COUNT=4
 SHAYARI_STYLE_NOTES=simple words, emotional, easy to speak aloud
 ```
 
 Trend signals, the style preferences, and the channel's strongest public videos
 are used as prompt context. This is prompt-based personalization, not model
-fine-tuning. The Shayari page has a topic/feedback box; copy its request into the
-matching inputs in the GitHub Actions manual run to regenerate that day's poem.
-Persistent style preferences belong in `SHAYARI_STYLE_NOTES` and the other
-profile variables.
+fine-tuning. `SHAYARI_COUNT` (1-8) sets how many Shayari the daily run makes.
+
+The Shayari page also has a **Generate** button. Save your Gemini API key once in
+the page's key box: it stays only in that browser's localStorage and requests go
+straight to Google. Every Generate sends your saved taste (notes plus the Shayari
+you marked 👍/👎), so results follow your preferences over time. Taste is stored per
+browser; use **Copy for GitHub** and paste it into `SHAYARI_STYLE_NOTES` so the
+daily run follows it too.
 
 ## Public Personal Analytics
 

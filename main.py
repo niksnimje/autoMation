@@ -99,17 +99,26 @@ def main():
         except ValueError:
             shayari_lines = 0
         try:
+            shayari_count = int(env("SHAYARI_COUNT", str(shayari.DEFAULT_COUNT)))
+        except ValueError:
+            shayari_count = 0
+        gemini_model = env("GEMINI_MODEL", shayari.DEFAULT_MODEL)
+        prompt_options = dict(
+            themes=themes,
+            language=env("SHAYARI_LANGUAGE", shayari.DEFAULT_LANGUAGE),
+            line_count=shayari_lines if 1 <= shayari_lines <= 8 else shayari.DEFAULT_LINES,
+            style_notes=env("SHAYARI_STYLE_NOTES"),
+            channel_videos=personal_data.get("top_videos", []))
+        try:
             if not 1 <= shayari_lines <= 8:
                 raise ShayariError("SHAYARI_LINES must be a whole number between 1 and 8.")
+            if not 1 <= shayari_count <= shayari.MAX_COUNT:
+                raise ShayariError(
+                    f"SHAYARI_COUNT must be a whole number between 1 and {shayari.MAX_COUNT}.")
             shayari_data, shayari_message = shayari.daily(
                 r, DATA_DIR / f"shayari_{region}.json", env("GEMINI_API_KEY"),
                 datetime.now(IST).date().isoformat(),
-                model=env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-                themes=themes,
-                language=env("SHAYARI_LANGUAGE", shayari.DEFAULT_LANGUAGE),
-                line_count=shayari_lines,
-                style_notes=env("SHAYARI_STYLE_NOTES"),
-                channel_videos=personal_data.get("top_videos", []),
+                model=gemini_model, count=shayari_count, **prompt_options,
                 topic=a.shayari_topic, feedback=a.shayari_feedback)
         except ShayariError as error:
             shayari_data, shayari_message = None, str(error)
@@ -121,8 +130,9 @@ def main():
             shayari_message,
             "https://github.com/niksnimje/autoMation/actions/workflows/trend-report.yml",
             {"themes": themes, "language": env("SHAYARI_LANGUAGE", shayari.DEFAULT_LANGUAGE),
-             "line_count": shayari_lines if 1 <= shayari_lines <= 8
-             else shayari.DEFAULT_LINES})
+             "line_count": prompt_options["line_count"]},
+            {"model": gemini_model,
+             "prompt": shayari.browser_prompt_template(r, **prompt_options)})
         pages.append(html)
         print(f"\nReport: {html}")
         print(f"Shayari: {shayari_page}")
