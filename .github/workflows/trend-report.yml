@@ -62,7 +62,8 @@ jobs:
           SEARCH_PAGES: ${{ vars.SEARCH_PAGES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          YOUTUBE_CHANNEL: ${{ vars.YOUTUBE_CHANNEL }}
+          # Secret ya Variable, dono mein se jahan bhi set ho
+          YOUTUBE_CHANNEL: ${{ secrets.YOUTUBE_CHANNEL || vars.YOUTUBE_CHANNEL }}
           SHAYARI_THEMES: ${{ vars.SHAYARI_THEMES }}
           SHAYARI_LANGUAGE: ${{ vars.SHAYARI_LANGUAGE }}
           SHAYARI_LINES: ${{ vars.SHAYARI_LINES }}

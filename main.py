@@ -104,7 +104,7 @@ def main():
             shayari_data, shayari_message = shayari.daily(
                 r, DATA_DIR / f"shayari_{region}.json", env("GEMINI_API_KEY"),
                 datetime.now(IST).date().isoformat(),
-                model=env("GEMINI_MODEL", "gemini-2.5-flash"),
+                model=env("GEMINI_MODEL", "gemini-3.5-flash-lite"),
                 themes=themes,
                 language=env("SHAYARI_LANGUAGE", shayari.DEFAULT_LANGUAGE),
                 line_count=shayari_lines,

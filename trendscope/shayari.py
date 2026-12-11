@@ -97,7 +97,7 @@ def _parse_response(payload, line_count):
     return data
 
 
-def generate(report, api_key, model="gemini-2.5-flash", themes=DEFAULT_THEMES,
+def generate(report, api_key, model="gemini-3.5-flash-lite", themes=DEFAULT_THEMES,
              language=DEFAULT_LANGUAGE, line_count=DEFAULT_LINES, style_notes="",
              channel_videos=None, topic="", feedback=""):
     if not api_key:
